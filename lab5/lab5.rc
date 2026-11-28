@@ -1,0 +1,29 @@
+#include <windows.h>
+#include "resource.h"
+
+IDC_LAB5 MENU
+BEGIN
+    POPUP "Файл"
+    BEGIN
+        MENUITEM "Зберегти CSV", IDM_SAVE
+        MENUITEM SEPARATOR
+        MENUITEM "Вихід", IDM_EXIT
+    END
+    POPUP "Об'єкти"
+    BEGIN
+        MENUITEM "Крапка", IDM_POINT
+        MENUITEM "Лінія", IDM_LINE
+        MENUITEM "Прямокутник", IDM_RECT
+        MENUITEM "Еліпс", IDM_ELLIPSE
+        MENUITEM "Лінія з кружечками", IDM_LINEOO
+        MENUITEM "Каркас куба", IDM_CUBE
+    END
+    POPUP "Таблиця"
+    BEGIN
+        MENUITEM "Відкрити / Закрити таблицю", IDM_TABLE
+    END
+    POPUP "Довідка"
+    BEGIN
+        MENUITEM "Про програму", IDM_ABOUT
+    END
+END
