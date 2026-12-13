@@ -1,0 +1,39 @@
+#pragma code_page(65001)
+#include <windows.h>
+#include "resource.h"
+
+IDR_MENU1 MENU
+BEGIN
+    POPUP "Файл"
+    BEGIN
+        MENUITEM "Вихід", IDM_EXIT
+    END
+    POPUP "Робота"
+    BEGIN
+        MENUITEM "Ввести параметри...", IDM_START
+    END
+END
+
+IDD_INPUT DIALOGEX 0, 0, 210, 140
+STYLE DS_SETFONT | DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Параметри (Варіант 8)"
+FONT 9, "Segoe UI"
+BEGIN
+    LTEXT           "Кількість точок (nPoint):", -1, 10, 12, 105, 12
+    EDITTEXT        IDC_NPOINT, 120, 10, 75, 14, ES_AUTOHSCROLL
+
+    LTEXT           "xMin:", -1, 10, 34, 105, 12
+    EDITTEXT        IDC_XMIN, 120, 32, 75, 14, ES_AUTOHSCROLL
+
+    LTEXT           "xMax:", -1, 10, 56, 105, 12
+    EDITTEXT        IDC_XMAX, 120, 54, 75, 14, ES_AUTOHSCROLL
+
+    LTEXT           "yMin:", -1, 10, 78, 105, 12
+    EDITTEXT        IDC_YMIN, 120, 76, 75, 14, ES_AUTOHSCROLL
+
+    LTEXT           "yMax:", -1, 10, 100, 105, 12
+    EDITTEXT        IDC_YMAX, 120, 98, 75, 14, ES_AUTOHSCROLL
+
+    DEFPUSHBUTTON   "Виконати", IDOK, 40, 120, 55, 15
+    PUSHBUTTON      "Відміна", IDCANCEL, 110, 120, 55, 15
+END
