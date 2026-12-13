@@ -1,5 +1,5 @@
 # OOP-Labs
 
-KPI FICE 2 Course Algorithms and data structures labs.
+KPI FICE 2 Course Object-Oriented Programming (OOP) labs.
 
 **Author:** Hryshchenko Illia IM-54
