@@ -60,6 +60,8 @@ void DrawChart(HDC hdc, RECT rc) {
     int x0 = left + (int)((0.0 - minX) / (maxX - minX) * w);
     int y0 = bottom - (int)((0.0 - minY) / (maxY - minY) * h);
 
+    SetBkMode(hdc, TRANSPARENT);
+
     HPEN penAxis = CreatePen(PS_SOLID, 2, RGB(0, 0, 0));
     HPEN oldPen = (HPEN)SelectObject(hdc, penAxis);
 
@@ -118,6 +120,10 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) {
         WM_DRAW_GRAPH = RegisterWindowMessageW(L"APP_DRAW_GRAPH");
         break;
 
+    case WM_SIZE:
+        InvalidateRect(hWnd, NULL, TRUE);
+        break;
+
     case WM_PAINT: {
         PAINTSTRUCT ps;
         HDC hdc = BeginPaint(hWnd, &ps);
@@ -140,6 +146,7 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) {
 
 int WINAPI WinMain(HINSTANCE hInst, HINSTANCE, LPSTR, int nCmd) {
     WNDCLASSW wc = { 0 };
+    wc.style = CS_HREDRAW | CS_VREDRAW;
     wc.lpfnWndProc = WndProc;
     wc.hInstance = hInst;
     wc.hCursor = LoadCursorW(NULL, IDC_ARROW);
